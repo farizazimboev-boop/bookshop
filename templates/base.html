@@ -1,0 +1,70 @@
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book-nook</title>
+    <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png" sizes="40x40">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block 'links' %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="left-navbar">
+            <span class="logo">Book Shop</span>
+        </div>
+        <div class=" right-navbar ">
+            <ul class="navbar-list">    
+                <li><a href="{% url 'main' %}">Home</a></li>
+                <li><a href="{% url 'store' %}">Store</a></li>
+                <li><a href="{% url 'authors' %}">Authors</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <svg onclick="show_cart()"  id="cart-button" width="30px"  height="30px" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#000000" stroke-width="0.00024000000000000003"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M2.08416 2.7512C2.22155 2.36044 2.6497 2.15503 3.04047 2.29242L3.34187 2.39838C3.95839 2.61511 4.48203 2.79919 4.89411 3.00139C5.33474 3.21759 5.71259 3.48393 5.99677 3.89979C6.27875 4.31243 6.39517 4.76515 6.4489 5.26153C6.47295 5.48373 6.48564 5.72967 6.49233 6H17.1305C18.8155 6 20.3323 6 20.7762 6.57708C21.2202 7.15417 21.0466 8.02369 20.6995 9.76275L20.1997 12.1875C19.8846 13.7164 19.727 14.4808 19.1753 14.9304C18.6236 15.38 17.8431 15.38 16.2821 15.38H10.9792C8.19028 15.38 6.79583 15.38 5.92943 14.4662C5.06302 13.5523 4.99979 12.5816 4.99979 9.64L4.99979 7.03832C4.99979 6.29837 4.99877 5.80316 4.95761 5.42295C4.91828 5.0596 4.84858 4.87818 4.75832 4.74609C4.67026 4.61723 4.53659 4.4968 4.23336 4.34802C3.91052 4.18961 3.47177 4.03406 2.80416 3.79934L2.54295 3.7075C2.15218 3.57012 1.94678 3.14197 2.08416 2.7512Z" fill="#e05d06"></path> <path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z" fill="#e05d06"></path> <path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z" fill="#e05d06"></path> </g></svg>
+            </ul>
+        </div>
+        <div class="cart-container" hidden="True">
+            <div class="cart">
+                <div class="cart-header">
+                    <h1 class="header">Your cart</h1>
+                    <svg  id="hidecart" width="40px"  viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM8.96963 8.96965C9.26252 8.67676 9.73739 8.67676 10.0303 8.96965L12 10.9393L13.9696 8.96967C14.2625 8.67678 14.7374 8.67678 15.0303 8.96967C15.3232 9.26256 15.3232 9.73744 15.0303 10.0303L13.0606 12L15.0303 13.9696C15.3232 14.2625 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2625 15.3232 13.9696 15.0303L12 13.0607L10.0303 15.0303C9.73742 15.3232 9.26254 15.3232 8.96965 15.0303C8.67676 14.7374 8.67676 14.2625 8.96965 13.9697L10.9393 12L8.96963 10.0303C8.67673 9.73742 8.67673 9.26254 8.96963 8.96965Z" fill="#ec5f13"></path> </g></svg>
+                </div>
+                <div class="orders">
+                    {% for orderitem in ordered_items %}
+                        <div class="order_item">
+                            <div class="order_item_left">
+                                <img class="order_item_img" src="{{ orderitem.item.image.url }}" alt="{{ orderitem.item.title }}">
+                                <div class="order_item_info">
+                                    <h3 class="item-title">{{ orderitem.item.title }}</h3>
+                                    <p class="item-price">${{ orderitem.item.price }}</p>
+                                </div>
+                            </div>
+                            <button class="order_item_delete" data-id="{{ orderitem.id }}">
+                                <svg width="24" height="24" fill="none" stroke="currentColor"><path d="M3 6h18M8 6v12m8-12v12M5 6l1-2h12l1 2"></path></svg>
+                            </button>
+                        </div>
+                    {% endfor %}
+                    <div class="cart-summary">
+                        <span>Total</span>
+                        <span class="cart-total">$ {{ cart_total }}</span>
+                    </div>
+                    <button class="cart-checkout-btn">Place an order</button>
+                    <button class="cart-goto-btn">Open the Cart</button>
+                </div>
+            </div>
+        </div>
+        
+    </nav>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li {% if message.tags %} class="message  {{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block 'content' %}{% endblock %}
+
+    {% block 'scripts' %}{% endblock %}
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

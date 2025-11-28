@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block 'links' %}
+  <link rel="stylesheet" href="{% static 'css/authors.css' %}">
+{% endblock %}
+
+{% block 'content' %}
+
+    <h1 class="header">Find your favourite author</h1>
+    <div class="authors-list">
+      {% for author in authors %}
+        <div class="author">
+          <div class="left">
+            <img src="{{ author.photo.url }}" alt="">
+            <h1 class="name">{{ author.name }}</h1>
+            <p class="bio">{{ author.bio }}</p>
+          </div>
+          <div class="right">
+
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+{% endblock %}

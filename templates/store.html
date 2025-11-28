@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block 'links' %}
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous"> -->
+    <link rel="stylesheet" href="{% static 'css/store.css' %}">
+{% endblock %}
+
+{% block 'scripts' %}
+    <script src="{% static 'js/price-range.js' %}"></script>
+{% endblock %}
+
+{% block 'content' %}    <h1 class="heading">Discover Books</h1>
+    <div class="searchbox">
+            <form method="get">
+            <input type="text" placeholder="search..." name="q">
+            <button type="submit">Submit</button>
+            </form>
+        </div>
+    <div class="container">
+        <div class="left">
+            <form method="post" class="filterform">
+                {% csrf_token %}
+                <div class="price-filter">
+                    <h3>Price Range</h3>
+                    <div class="price-inputs">
+                        <div class="field">
+                            <input type="number" class="input-min" value="0" name="min_price">
+                        </div>
+                        <div class="separator">-</div>
+                        <div class="field">
+                            <input type="number" class="input-max" value="40" name="max_price">
+                        </div>
+                    </div>
+                    <div class="selected-range-labels">
+                        <span id="selected-min">0</span>
+                        <span id="selected-max">60</span>
+                    </div>
+                    <div class="slider">
+                        <div class="progress"></div>
+                    </div>
+                    <div class="range-input">
+                        <input name="min-price" type="range" class="range-min" min="0" max="40" value="0" step="1">
+                        <input name="max-price" type="range" class="range-max" min="0" max="40" value="40" step="1">
+                    </div>
+                </div>
+                <select name="category" id="id_category">
+                        <option value="">All categories</option>
+                    {% for category in categories %}
+                        <option value="{{category.id}}">{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="filter-submit">Apply Filter</button>
+            </form>
+        </div>
+        <div class="right" style="display:flex;gap:20px;">
+            
+            {% if books %}
+            <div class="books-list">
+            {% for book in books %}
+                <div class="book-info">
+                    <div class="book-image-cover">
+                        <img src="{{ book.image.url }}" alt="">
+                        <a href="{% url 'book_detail' book.slug %}" class="book-detail">Book details</a>
+                    </div>    
+                    <h2 class="book-name">{{ book.title }}</h2>
+                    <p class="book-author">{{ book.author }}</p>
+                    <p class="book-price">$ {{ book.price }}</p>
+                    
+                </div>
+            {% endfor %}
+        </div>
+            {% else %}
+            <h2>No such books exist :(</h2>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script> -->
+{% endblock %}
